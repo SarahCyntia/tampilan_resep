@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resep Nasi Goreng Spesial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: rotate(0deg) translate(-50%, -50%); }
+            100% { transform: rotate(360deg) translate(-50%, -50%); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .recipe-image:hover {
+            transform: scale(1.02);
+        }
+
+        .section {
+            margin-bottom: 35px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: '🍳';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .ingredients h2::before { content: '🥕'; }
+        .instructions h2::before { content: '📝'; }
+        .tips h2::before { content: '💡'; }
+
+        .ingredient-list, .instruction-list {
+            list-style: none;
+        }
+
+        .ingredient-list li, .instruction-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-left: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-list li:hover, .instruction-list li:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: translateX(10px);
+            border-radius: 8px;
+            padding-right: 15px;
+        }
+
+        .ingredient-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .instruction-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            background: #ff6b6b;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .instruction-list {
+            counter-reset: step-counter;
+        }
+
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .meta-card {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .meta-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .meta-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .meta-card p {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .recipe-image {
+                height: 200px;
+                font-size: 3em;
+            }
+        }
+
+        /* Animasi untuk elemen yang muncul */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🍛 Nasi Goreng Spesial</h1>
+            <p>Resep autentik dengan cita rasa yang menggugah selera</p>
+        </header>
+
+        <main class="content">
+            <div class="recipe-image">
+                🍳
+            </div>
+
+            <div class="meta-info">
+                <div class="meta-card">
+                    <h3>⏱ Waktu Memasak</h3>
+                    <p>25 Menit</p>
+                </div>
+                <div class="meta-card">
+                    <h3>👥 Porsi</h3>
+                    <p>4 Orang</p>
+                </div>
+                <div class="meta-card">
+                    <h3>🌶 Tingkat Kesulitan</h3>
+                    <p>Mudah</p>
+                </div>
+            </div>
+
+            <section class="section ingredients fade-in">
+                <h2>Bahan-bahan</h2>
+                <ul class="ingredient-list">
+                    <li>4 piring nasi putih (sebaiknya nasi dingin)</li>
+                    <li>3 butir telur ayam</li>
+                    <li>200 gram ayam fillet, potong dadu kecil</li>
+                    <li>100 gram udang kupas</li>
+                    <li>3 siung bawang putih, cincang halus</li>
+                    <li>2 butir bawang merah, iris tipis</li>
+                    <li>2 buah cabai merah keriting, iris serong</li>
+                    <li>1 buah tomat, potong dadu</li>
+                    <li>2 batang daun bawang, iris halus</li>
+                    <li>3 sdm kecap manis</li>
+                    <li>1 sdm kecap asin</li>
+                    <li>1 sdt garam</li>
+                    <li>½ sdt merica bubuk</li>
+                    <li>3 sdm minyak goreng</li>
+                    <li>Kerupuk dan acar untuk pelengkap</li>
+                </ul>
+            </section>
+
+            <section class="section instructions fade-in">
+                <h2>Cara Memasak</h2>
+                <ol class="instruction-list">
+                    <li>Panaskan minyak dalam wajan besar atau wok dengan api sedang-besar.</li>
+                    <li>Kocok telur dan scramble hingga matang, sisihkan ke pinggir wajan.</li>
+                    <li>Tumis bawang putih dan bawang merah hingga harum dan kecokelatan.</li>
+                    <li>Masukkan ayam dan udang, aduk hingga berubah warna dan hampir matang.</li>
+                    <li>Tambahkan cabai merah dan tomat, tumis sebentar hingga layu.</li>
+                    <li>Masukkan nasi putih, aduk rata dengan bumbu hingga tercampur merata.</li>
+                    <li>Tambahkan kecap manis, kecap asin, garam, dan merica. Aduk rata.</li>
+                    <li>Masukkan telur scramble, aduk hingga semua bahan tercampur sempurna.</li>
+                    <li>Taburkan daun bawang, aduk sebentar lalu angkat.</li>
+                    <li>Sajikan nasi goreng panas dengan kerupuk dan acar.</li>
+                </ol>
+            </section>
+
+            <section class="section tips fade-in">
+                <h2>Tips & Trik</h2>
+                <ul class="ingredient-list">
+                    <li>Gunakan nasi dingin agar tidak lengket saat digoreng</li>
+                    <li>Panaskan wajan dengan baik sebelum menumis</li>
+                    <li>Jangan terlalu sering mengaduk agar nasi tidak hancur</li>
+                    <li>Sesuaikan tingkat kepedasan dengan selera</li>
+                    <li>Tambahkan sedikit terasi untuk rasa yang lebih gurih</li>
+                    <li>Sajikan segera selagi panas untuk cita rasa terbaik</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Resep Nusantara | Dibuat dengan ❤ untuk pecinta kuliner Indonesia</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animasi fade in untuk elemen
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe semua section
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Efek hover pada ingredient dan instruction items
+        document.querySelectorAll('.ingredient-list li, .instruction-list li').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.background = 'rgba(255, 107, 107, 0.2)';
+                setTimeout(() => {
+                    this.style.background = '';
+                }, 300);
+            });
+        });
+
+        // Smooth scroll untuk navigasi internal jika ada
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
